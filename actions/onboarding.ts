@@ -34,6 +34,8 @@ import {
 } from "@/lib/onboarding-steps";
 import type { Profile } from "@/lib/supabase/types";
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const manualKycSchema = z.object({
   documentType: z.enum(["passport", "national_id", "driver_license"]),
   issuingCountry: z.string().min(2, "Issuing country is required").max(100),
@@ -790,15 +792,16 @@ export async function submitOpportunityInterest(
     return { error: "Authentication required." };
   }
 
-  try {
-    await supabase.from("opportunity_interests").upsert({
-      user_id: user.id,
-      opportunity_id: opportunityId,
-      status: "submitted",
-      created_at: new Date().toISOString(),
-    });
-  } catch {
-    // Non-fatal
+  const { error } = await supabase.from("opportunity_interests").upsert({
+    user_id: user.id,
+    opportunity_id: opportunityId,
+    status: "submitted",
+    created_at: new Date().toISOString(),
+  });
+
+  if (error) {
+    console.error("submitOpportunityInterest failed:", error.message);
+    return { error: "Could not submit your interest. Please try again." };
   }
 
   revalidatePath("/dashboard");
@@ -821,14 +824,24 @@ export async function respondToProjectInvitation(
     return { error: "Authentication required." };
   }
 
-  try {
-    await supabase
-      .from("project_invitations")
-      .update({ status: action })
-      .eq("id", invitationId)
-      .eq("user_id", user.id);
-  } catch {
-    // Non-fatal
+  if (!UUID_RE.test(invitationId)) {
+    return { error: "This invitation is no longer available." };
+  }
+
+  const { data, error } = await supabase
+    .from("project_invitations")
+    .update({ status: action })
+    .eq("id", invitationId)
+    .eq("user_id", user.id)
+    .eq("status", "pending")
+    .select("id");
+
+  if (error) {
+    console.error("respondToProjectInvitation failed:", error.message);
+    return { error: "Could not update the invitation. Please try again." };
+  }
+  if (!data || data.length === 0) {
+    return { error: "This invitation is no longer available." };
   }
 
   revalidatePath("/dashboard");
