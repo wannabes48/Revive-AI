@@ -230,7 +230,7 @@ export function FinanceOverview({
               {formatCents(metrics.paidOutThisMonthCents)}
             </p>
             <span className="text-[10px] text-muted-foreground block mt-0.5">
-              Settled to Wise & Payoneer accounts
+              Settled to Wise, Payoneer & PayPal accounts
             </span>
           </div>
           <span className="text-[10px] text-muted-foreground border-t border-border/50 pt-1">

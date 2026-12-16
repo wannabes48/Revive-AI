@@ -79,7 +79,7 @@ export function maskDetails(type: string, details: Record<string, any>): string 
     }
     return p;
   }
-  if ((type === "wise" || type === "payoneer") && details.email) {
+  if ((type === "wise" || type === "payoneer" || type === "paypal") && details.email) {
     const email = String(details.email);
     const [name, domain] = email.split("@");
     if (!domain) return email;

@@ -63,7 +63,7 @@ export function ReleaseFunds({
           <p className="text-xs text-muted-foreground mt-0.5">
             {rows.length} contributor{rows.length === 1 ? "" : "s"} awaiting payout ·{" "}
             <span className="font-semibold text-foreground">{formatCents(total)}</span> in total. Send the
-            money through Wise or Payoneer, then mark it as paid here — the contributor gets an email with
+            money through Wise, Payoneer, or PayPal, then mark it as paid here — the contributor gets an email with
             the earnings it covers.
           </p>
         </div>
@@ -297,7 +297,7 @@ function PayoutForm({ row, onDone }: { row: AwaitingBalanceRow; onDone: () => vo
             onChange={(e) => setProvider(e.target.value)}
             className="w-full h-10 px-3 text-xs rounded-lg border border-border bg-background text-foreground"
           >
-            {["Wise", "Payoneer", "M-Pesa", "Bank transfer", "Other"].map((p) => (
+            {["Wise", "Payoneer", "PayPal", "M-Pesa", "Bank transfer", "Other"].map((p) => (
               <option key={p} value={p}>
                 {p}
               </option>
@@ -314,7 +314,7 @@ function PayoutForm({ row, onDone }: { row: AwaitingBalanceRow; onDone: () => vo
           id="payout_ref"
           value={reference}
           onChange={(e) => setReference(e.target.value)}
-          placeholder="e.g. Wise transfer ID or Payoneer payment ID"
+          placeholder="e.g. Wise transfer ID, Payoneer payment ID, or PayPal transaction ID"
           className="h-10 text-xs rounded-lg font-mono"
           required
         />
@@ -353,5 +353,6 @@ function PayoutForm({ row, onDone }: { row: AwaitingBalanceRow; onDone: () => vo
 
 function capitalize(value: string) {
   if (value === "mpesa") return "M-Pesa";
+  if (value === "paypal") return "PayPal";
   return value.charAt(0).toUpperCase() + value.slice(1);
 }

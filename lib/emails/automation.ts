@@ -509,7 +509,13 @@ export async function notifyPayoutSent(payoutId: string) {
   const methodType = payout.method_snapshot?.type as string | undefined;
   const method =
     payout.provider ||
-    (methodType && methodType !== "manual" ? methodType.charAt(0).toUpperCase() + methodType.slice(1) : null);
+    (methodType === "paypal"
+      ? "PayPal"
+      : methodType === "mpesa"
+      ? "M-Pesa"
+      : methodType && methodType !== "manual"
+      ? methodType.charAt(0).toUpperCase() + methodType.slice(1)
+      : null);
 
   await dispatchDeduplicatedEmail({
     userId: payout.user_id,

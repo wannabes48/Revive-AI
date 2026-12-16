@@ -10,7 +10,7 @@ export type PayModel = "per_item" | "hourly";
 export type ItemStatus = "available" | "claimed" | "submitted" | "completed";
 export type SubmissionStatus = "submitted" | "approved" | "rejected" | "revision_requested";
 export type TimeStatus = "submitted" | "approved" | "rejected";
-export type PayoutMethodType = "mpesa" | "wise" | "payoneer";
+export type PayoutMethodType = "mpesa" | "wise" | "payoneer" | "paypal";
 export type PayoutStatus = "requested" | "processing" | "paid" | "failed" | "cancelled";
 
 export interface EducationItem {

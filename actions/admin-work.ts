@@ -184,7 +184,7 @@ export async function adminProcessPayout(
   const { supabase } = await requireAdmin();
 
   if (status === "paid" && (!ref || !ref.trim())) {
-    return { error: "A transaction provider reference code (e.g. Wise transfer ID or Payoneer reference) is required to mark as paid." };
+    return { error: "A transaction provider reference code (e.g. Wise transfer ID, Payoneer reference, or PayPal transaction ID) is required to mark as paid." };
   }
 
   if ((status === "failed" || status === "cancelled") && (!reason || !reason.trim())) {
@@ -283,7 +283,7 @@ export async function adminRecordPayout(input: {
   const { supabase } = await requireAdmin();
 
   if (!input.reference?.trim()) {
-    return { error: "Enter the transfer reference (e.g. Wise transfer ID or Payoneer payment ID)." };
+    return { error: "Enter the transfer reference (e.g. Wise transfer ID, Payoneer payment ID, or PayPal transaction ID)." };
   }
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) {
     return { error: "Enter an amount greater than $0.00." };

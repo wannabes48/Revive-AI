@@ -81,7 +81,7 @@ export function EarningsView({
 
   // Add Method Modal State (Wise & Payoneer)
   const [addMethodOpen, setAddMethodOpen] = React.useState(false);
-  const [methodType, setMethodType] = React.useState<"wise" | "payoneer">("wise");
+  const [methodType, setMethodType] = React.useState<"wise" | "payoneer" | "paypal">("wise");
   const [accountEmail, setAccountEmail] = React.useState("");
   const [methodLabel, setMethodLabel] = React.useState("");
   const [isSavingMethod, setIsSavingMethod] = React.useState(false);
@@ -120,7 +120,7 @@ export function EarningsView({
   const payoutNotice = profile.payouts_blocked
     ? "Payouts are paused on this account — please contact support."
     : methods.length === 0
-    ? "Add a Wise or Payoneer payout method so we can send your funds."
+    ? "Add a Wise, Payoneer, or PayPal payout method so we can send your funds."
     : null;
 
   // CSV Export for filtered ledger
@@ -557,7 +557,7 @@ export function EarningsView({
                 Configured Payout Methods
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Add your Wise or Payoneer account to receive your biweekly payouts in USD.
+                Add your Wise, Payoneer, or PayPal account to receive your biweekly payouts in USD.
               </p>
             </div>
 
@@ -587,7 +587,11 @@ export function EarningsView({
                         {m.type === "wise" ? (
                           <Globe className="h-4 w-4 text-[#0F766E]" />
                         ) : (
-                          <Mail className="h-4 w-4 text-primary" />
+                          m.type === "paypal" ? (
+                            <CreditCard className="h-4 w-4 text-[#0070BA]" />
+                          ) : (
+                            <Mail className="h-4 w-4 text-primary" />
+                          )
                         )}
                         <span className="font-heading font-bold text-sm text-foreground uppercase">
                           {m.type}
@@ -651,7 +655,7 @@ export function EarningsView({
                 <div>
                   <h4 className="font-heading font-bold text-sm text-foreground">No payout methods added</h4>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Add your Wise or Payoneer account to receive your earnings every two weeks.
+                    Add your Wise, Payoneer, or PayPal account to receive your earnings every two weeks.
                   </p>
                 </div>
                 <Button
@@ -673,7 +677,7 @@ export function EarningsView({
         open={addMethodOpen}
         onOpenChange={setAddMethodOpen}
         title="Add Payout Destination"
-        description="Configure a verified Wise or Payoneer account to receive earnings."
+        description="Configure a verified Wise, Payoneer, or PayPal account to receive earnings."
         footer={
           <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 w-full">
             <Button
@@ -707,6 +711,7 @@ export function EarningsView({
             {[
               { id: "wise", label: "Wise" },
               { id: "payoneer", label: "Payoneer" },
+              { id: "paypal", label: "PayPal" },
             ].map((m) => (
               <button
                 key={m.id}
@@ -725,7 +730,7 @@ export function EarningsView({
 
           <div className="space-y-1.5">
             <Label htmlFor="account_email" className="text-xs font-semibold">
-              {methodType === "wise" ? "Wise" : "Payoneer"} Account Email *
+              {methodType === "wise" ? "Wise" : methodType === "payoneer" ? "Payoneer" : "PayPal"} Account Email *
             </Label>
             <Input
               id="account_email"

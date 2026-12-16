@@ -177,6 +177,11 @@ export const payoutMethodSchema = z.discriminatedUnion("type", [
     email: z.string().email("Please enter a valid Payoneer email address"),
     label: z.string().optional(),
   }),
+  z.object({
+    type: z.literal("paypal"),
+    email: z.string().email("Please enter a valid PayPal email address"),
+    label: z.string().optional(),
+  }),
 ]);
 
 export const applicationSchema = z.object({

@@ -98,7 +98,7 @@ export function PayoutQueue({ payouts: initialPayouts }: PayoutQueueProps) {
     if (!markPaidDialog) return;
 
     if (!providerRef.trim()) {
-      toast.error("Provider reference (e.g. Wise transfer ID or Payoneer reference) is required.");
+      toast.error("Provider reference (e.g. Wise transfer ID, Payoneer reference, or PayPal transaction ID) is required.");
       return;
     }
 
@@ -239,7 +239,7 @@ export function PayoutQueue({ payouts: initialPayouts }: PayoutQueueProps) {
             Payout Disbursements Queue
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            Audit withdrawal requests, verify recipient channels, and disburse via Wise or Payoneer.
+            Audit withdrawal requests, verify recipient channels, and disburse via Wise, Payoneer, or PayPal.
           </p>
         </div>
 
@@ -839,7 +839,7 @@ export function PayoutQueue({ payouts: initialPayouts }: PayoutQueueProps) {
         open={Boolean(markPaidDialog)}
         onOpenChange={(open) => !open && setMarkPaidDialog(null)}
         title="Confirm Disbursement & Settle Payout"
-        description="Enter the provider transaction code (e.g. Wise transfer ID or Payoneer payment ID)."
+        description="Enter the provider transaction code (e.g. Wise transfer ID, Payoneer payment ID, or PayPal transaction ID)."
         footer={
           markPaidDialog && (
             <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 w-full">
@@ -902,7 +902,7 @@ export function PayoutQueue({ payouts: initialPayouts }: PayoutQueueProps) {
               </Label>
               <Input
                 id="provider_ref"
-                placeholder="e.g. TR-98231412 (Wise Transfer ID)"
+                placeholder="e.g. TR-98231412 (Wise, Payoneer, or PayPal ID)"
                 value={providerRef}
                 onChange={(e) => setProviderRef(e.target.value)}
                 required
